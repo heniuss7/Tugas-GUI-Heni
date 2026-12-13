@@ -14,7 +14,7 @@ Proyek ini dibuat sebagai tugas latihan/eksplorasi GUI.
 
 ## Screenshot
 
-(Tambahkan Screenshot1.png dan Screenshot2.png dari hasil menjalankan program)
+Screenshot 2026-12-14 030151.png
 
 ## Pemetaan Komponen GUI
 
@@ -79,7 +79,7 @@ Masa subur      = Ovulasi - 5 hari  s.d.  Ovulasi + 1 hari
 ## Cara Menjalankan
 
 ```
-git clone https://github.com/USERNAME/NAMA_REPO.git
+git clone https://github.com/heniuss7/Tugas-GUI-Heni.git
 cd NAMA_REPO/src
 javac KalenderMenstruasiGUI.java
 java KalenderMenstruasiGUI
