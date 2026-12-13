@@ -14,7 +14,7 @@ Proyek ini dibuat sebagai tugas latihan/eksplorasi GUI.
 
 ## Screenshot
 
-Screenshot 2026-12-14 030151.png
+![Screenshot Program](Screenshot%202026-12-14%20030151.png)
 
 ## Pemetaan Komponen GUI
 
