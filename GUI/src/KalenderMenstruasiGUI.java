@@ -274,12 +274,11 @@ public class KalenderMenstruasiGUI extends JFrame implements ActionListener {
         } else if (sumber == btnReset) {
             resetData();
         } else if (sumber == cmbSiklus || sumber == cmbDurasi) {
-            refreshKalender();   // prediksi ikut berubah
+            refreshKalender(); 
             refreshInfo();
         }
     }
 
-    // ====================== LOGIKA PROGRAM ======================
 
     private int getSiklus() {
         return (Integer) cmbSiklus.getSelectedItem();
@@ -364,12 +363,11 @@ public class KalenderMenstruasiGUI extends JFrame implements ActionListener {
         }
     }
 
-    /** Menentukan status sebuah tanggal (haid / prediksi / ovulasi / subur / biasa). */
     private Status statusHari(LocalDate d) {
         int siklus = getSiklus();
         int durasi = getDurasi();
 
-        for (LocalDate mulai : riwayat) {              // haid yang sudah dicatat
+        for (LocalDate mulai : riwayat) {             
             if (!d.isBefore(mulai) && d.isBefore(mulai.plusDays(durasi))) {
                 return Status.HAID;
             }
@@ -377,12 +375,12 @@ public class KalenderMenstruasiGUI extends JFrame implements ActionListener {
         if (riwayat.isEmpty()) return Status.BIASA;
 
         LocalDate terakhir = riwayat.get(riwayat.size() - 1);
-        for (int k = 1; k <= 12; k++) {                // prediksi 12 siklus ke depan
+        for (int k = 1; k <= 12; k++) {               
             LocalDate mulai = terakhir.plusDays((long) k * siklus);
             if (!d.isBefore(mulai) && d.isBefore(mulai.plusDays(durasi))) {
                 return Status.PREDIKSI;
             }
-            LocalDate ovulasi = mulai.minusDays(14);   // ovulasi ~14 hari sebelum haid
+            LocalDate ovulasi = mulai.minusDays(14);   
             if (d.equals(ovulasi)) return Status.OVULASI;
             if (!d.isBefore(ovulasi.minusDays(5)) && !d.isAfter(ovulasi.plusDays(1))) {
                 return Status.SUBUR;
@@ -395,7 +393,7 @@ public class KalenderMenstruasiGUI extends JFrame implements ActionListener {
         lblBulan.setText(NAMA_BULAN[bulanTampil.getMonthValue() - 1] + " " + bulanTampil.getYear());
         panelGrid.removeAll();
 
-        int offset = bulanTampil.getDayOfWeek().getValue() - 1; // minggu mulai Senin
+        int offset = bulanTampil.getDayOfWeek().getValue() - 1; 
         for (int i = 0; i < offset; i++) {
             panelGrid.add(new JLabel(""));
         }
@@ -433,7 +431,7 @@ public class KalenderMenstruasiGUI extends JFrame implements ActionListener {
                 tanggalDipilih = tgl;
                 txtTanggal.setText(tgl.toString());
                 if (e.getClickCount() == 2) {
-                    catatHaid();          // klik 2x = catat sebagai mulai haid
+                    catatHaid();          
                 } else {
                     refreshKalender();
                 }
