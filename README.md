@@ -8,7 +8,7 @@ Proyek ini dibuat sebagai tugas latihan/eksplorasi GUI.
 
 | Informasi | Keterangan |
 | --- | --- |
-| Nama | Heni Patun Pidani |
+| NAMA | Heni Patun Pidani |
 | NIM | F1D02510009 |
 | Mata Kuliah | Pemrograman Berorientasi Objek (PBO) |
 
